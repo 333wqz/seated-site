@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seated · Tables, cuisine et réservations pour restaurants</title>
+<meta name="description" content="Seated, l’app de gestion de tables pour les restaurants : plan de salle en direct, tickets de cuisine, réservations avec rappels SMS et statistiques, sur iPhone et iPad. 14 jours gratuits.">
+<meta name="theme-color" content="#00463c">
+<meta property="og:title" content="Seated · Toute votre salle, en direct sur chaque téléphone">
+<meta property="og:description" content="Plan de salle, tickets de cuisine, réservations et statistiques pour les restaurants. 14 jours gratuits avec toutes les fonctions.">
+<meta property="og:image" content="https://333wqz.github.io/seated-site/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://333wqz.github.io/seated-site/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://333wqz.github.io/seated-site/assets/og-fr.png">
+<link rel="alternate" hreflang="en" href="https://333wqz.github.io/seated-site/">
+<link rel="alternate" hreflang="fr" href="https://333wqz.github.io/seated-site/fr/">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6850031132">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2236%22%20fill%3D%22%2300463c%22%2F%3E%3Cpath%20d%3D%22M106%2050%20C%2098%2038%2C%2056%2038%2C%2056%2062%20C%2056%2084%2C%20104%2076%2C%20104%20100%20C%20104%20124%2C%2062%20124%2C%2052%20110%22%20fill%3D%22none%22%20stroke%3D%22%23f4efe6%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22118%22%20r%3D%229%22%20fill%3D%22%237cc9b1%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --page:#ffffff;--alt:#f5f8f7;--card:#ffffff;--ink:#0b1311;--mute:#5d6966;--line:#e6ecea;
+  --green:#00463c;--green2:#0e7c66;--mint:#7cc9b1;--cream:#eef7f3;--soft:#eef2f1;
+  --deep:radial-gradient(120% 90% at 85% 0%,#0d6b59 0%,rgba(13,107,89,0) 55%),linear-gradient(160deg,#00463c 0%,#002a24 100%);
+  --grad:linear-gradient(100deg,#00463c 0%,#0e8a70 55%,#3fb894 100%);
+  --r:22px;--max:1180px;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.01em}
+h1,h2{font-family:var(--sans);font-weight:650;line-height:1.04;letter-spacing:-.04em}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(34px,4.6vw,58px)}
+h1 em,h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;padding-right:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font:600 19px/1.3 var(--sans);letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green2);margin-bottom:20px;padding:8px 12px;border-radius:999px;background:var(--cream)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:34em}
+section{padding:120px 0}
+@media(max-width:760px){section{padding:84px 0}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(255,255,255,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px var(--sans);letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--mute);font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 14px var(--sans);transition:transform .2s,background .2s}
+.nav .cta:hover{background:var(--green2);transform:translateY(-1px)}
+@media(max-width:860px){.nav ul{display:none}.nav .cta{margin-left:auto}}
+
+/* store buttons */
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:9px 22px 9px 18px;border-radius:14px;text-decoration:none;background:#000;color:#fff;transition:transform .2s,box-shadow .2s}
+.store:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
+.store svg{width:26px;height:26px;flex:none}
+.store span{display:flex;flex-direction:column;line-height:1.1}
+.store small{font-size:11px;font-weight:500;opacity:.85}
+.store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.store.soon{background:#fff;color:var(--ink);border:1px solid #dbe3e0;cursor:default}
+.store.soon:hover{transform:none;box-shadow:none}
+.store.soon small{opacity:1;color:var(--green2);font-weight:600}
+.trial{margin-top:16px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.trial::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb489;box-shadow:0 0 0 4px rgba(47,180,137,.18)}
+
+/* devices */
+.phone{position:relative;aspect-ratio:1206/2622;border-radius:13%/6%;background:#0f1412;padding:3.2%;box-shadow:0 50px 90px -40px rgba(0,40,32,.55),0 0 0 1px rgba(0,0,0,.06),inset 0 0 0 2px #2b322f}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:10.5%/4.9%;overflow:hidden;background:#f4f5f3}
+.phone .screen img{top:6%;height:94%;object-position:top}
+.phone .screen::before{content:"";position:absolute;z-index:3;top:1.6%;left:50%;transform:translateX(-50%);width:30%;height:3.4%;border-radius:99px;background:#0f1412}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.screen img{opacity:0;transform:scale(1.025)}
+.screen img.on{opacity:1;transform:none}
+.ipad{position:relative;aspect-ratio:2064/2752;border-radius:5.5%/4.2%;background:#0f1412;padding:2.6%;box-shadow:0 60px 100px -50px rgba(0,40,32,.5),inset 0 0 0 2px #2b322f}
+.ipad .screen{position:relative;width:100%;height:100%;border-radius:3.2%/2.4%;overflow:hidden;background:#f3f3f1}
+.ipad .screen::before{display:none}
+
+/* hero */
+.hero{padding:56px 0 110px;position:relative;overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{margin-bottom:24px}
+.stage{position:relative;height:640px}
+.stage .ipad{position:absolute;right:0;top:20px;width:400px;transform:rotate(3deg)}
+.stage .phone{position:absolute;left:30px;bottom:0;width:270px;transform:rotate(-4deg);z-index:2}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,40,32,.35);font-size:14px;font-weight:600;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chip.a{left:-40px;top:300px}
+.chip.b{right:20px;bottom:40px;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.blob{position:absolute;inset:-60px -120px auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(63,184,148,.22),rgba(63,184,148,0) 60%),radial-gradient(circle at 75% 70%,rgba(120,170,255,.12),rgba(120,170,255,0) 55%);z-index:-1;pointer-events:none}
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:560px;max-width:520px;margin:20px auto 0;width:100%}
+  .stage .ipad{width:330px}.stage .phone{width:230px;left:10px}
+}
+@media(max-width:520px){
+  .stage{height:470px}.stage .ipad{width:250px;right:-6px}.stage .phone{width:200px;left:0}
+  .chip.a{left:0;top:40px}.chip.b{right:0;bottom:10px}
+}
+
+/* marquee band */
+.band{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--alt)}
+.band .track{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.band span{font:500 20px var(--sans);letter-spacing:-.01em;color:#7a8682;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.band span::after{content:"✦";font-style:normal;font-size:14px;color:var(--mint)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* tour */
+.tour-head{max-width:720px;margin-bottom:64px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:80px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:4px 18px;padding:24px 26px;border-radius:var(--r);border:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+.step:hover{background:var(--alt)}
+.step .n{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--sans);background:var(--soft);color:var(--mute);transition:background .3s,color .3s}
+.step h3{align-self:center}
+.step p{margin:0;color:var(--mute);font-size:16px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease,margin .4s}
+.step .bar{grid-column:2;height:3px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:0;opacity:0;transition:opacity .3s,margin .3s}
+.step .bar i{display:block;height:100%;width:0;background:var(--grad)}
+.step[aria-selected=true]{background:var(--card);border-color:var(--line);box-shadow:0 24px 50px -36px rgba(0,40,32,.4)}
+.step[aria-selected=true] .n{background:var(--grad);color:#fff}
+.step[aria-selected=true] p{max-height:200px;opacity:1;margin-top:6px}
+.step[aria-selected=true] .bar{opacity:1;margin-top:16px}
+.step[aria-selected=true] .bar i{animation:fill var(--dur,6s) linear forwards}
+.tour.paused .step .bar i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.tour .phone{position:sticky;top:110px}
+@media(max-width:900px){
+  .tour{grid-template-columns:1fr;gap:40px}
+  .tour .phone{position:relative;top:0;width:min(300px,78vw);margin:0 auto;order:-1}
+}
+
+/* video */
+.film{background:var(--deep);color:#eef7f3;border-radius:36px;margin:0 16px;overflow:hidden;position:relative}
+.film .wrap{display:grid;grid-template-columns:1fr 360px;gap:70px;align-items:center}
+.film h2 em{background:linear-gradient(100deg,#7cc9b1,#c8f0e2);-webkit-background-clip:text;background-clip:text}
+.film .lead{color:rgba(238,247,243,.72)}
+.film .eyebrow{color:var(--mint);background:rgba(124,201,177,.12)}
+.film ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
+.film li{display:flex;gap:12px;align-items:baseline;color:rgba(238,247,243,.9)}
+.film li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none;transform:translateY(-2px)}
+.player{position:relative}
+.player .phone{aspect-ratio:1080/1920;padding:2.8%;border-radius:11%/6.2%;box-shadow:0 50px 90px -30px rgba(0,0,0,.6),inset 0 0 0 2px #2b322f}
+.player .screen{background:#000;border-radius:8.5%/4.8%}
+.player .screen::before{display:none}
+.play{position:absolute;inset:0;z-index:4;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));cursor:pointer;border-radius:11%/6.2%;transition:opacity .3s}
+.play span{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s}
+.play:hover span{transform:scale(1.08)}
+.play svg{width:28px;height:28px;margin-left:5px;fill:var(--green)}
+.player.playing .play{opacity:0;pointer-events:none}
+.player .spin{display:none;width:34px;height:34px;border-radius:50%;border:3px solid rgba(0,70,60,.2);border-top-color:var(--green);animation:rot .8s linear infinite}
+.player.loading .play svg{display:none}.player.loading .spin{display:block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.verr{margin:16px 0 0;text-align:center;font-size:14px;color:rgba(238,247,243,.85)}
+.verr a{color:var(--mint);font-weight:600}
+.film .ring{position:absolute;width:900px;height:900px;border-radius:50%;border:1px solid rgba(124,201,177,.18);right:-300px;top:-200px;pointer-events:none}
+.film .ring.two{width:600px;height:600px;right:-150px;top:-50px}
+@media(max-width:900px){.film .wrap{grid-template-columns:1fr;gap:48px}.player{width:min(320px,80vw);margin:0 auto}}
+
+/* ipad */
+.tablet{text-align:center}
+.tablet .lead{margin:20px auto 0}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;margin:40px 0 44px;background:var(--soft);border-radius:999px}
+.seg button{border:0;background:none;padding:10px 18px;border-radius:999px;font:600 14px var(--sans);color:var(--mute);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tablet .ipad{width:min(620px,100%);margin:0 auto}
+
+/* features grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.card{background:var(--alt);border-radius:var(--r);padding:30px;border:1px solid transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{background:#fff;border-color:var(--line);transform:translateY(-4px);box-shadow:0 30px 60px -40px rgba(0,40,32,.45)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,40,32,.08),inset 0 0 0 1px var(--line);display:grid;place-items:center;margin-bottom:22px}
+.card .ic svg{width:22px;height:22px;stroke:var(--green2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin:8px 0 0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+/* pricing */
+.pricing{text-align:center}
+.toggle{display:inline-flex;gap:4px;padding:5px;margin:36px 0 48px;background:var(--soft);border-radius:999px}
+.toggle button{border:0;background:none;padding:10px 20px;border-radius:999px;font:600 14px var(--sans);color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.toggle button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.toggle em{font-style:normal;color:var(--green2);margin-left:6px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto;text-align:left}
+.plan{background:#fff;border:1px solid var(--line);border-radius:28px;padding:38px;display:flex;flex-direction:column}
+.plan.pro{background:var(--deep);color:#eef7f3;border-color:transparent;box-shadow:0 40px 80px -40px rgba(0,50,40,.55);position:relative}
+.plan.pro .tag{position:absolute;top:30px;right:30px;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(124,201,177,.2);color:var(--mint)}
+.plan h3{font-size:22px}
+.price{margin:18px 0 4px;display:flex;align-items:baseline;gap:6px}
+.price b{font:650 54px/1 var(--sans);letter-spacing:-.045em}
+.price span{color:var(--mute);font-size:15px}
+.plan.pro .price span,.plan.pro .note{color:rgba(238,247,243,.7)}
+.note{font-size:14px;color:var(--mute);min-height:22px}
+.plan ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px;flex:1}
+.plan li{display:flex;gap:12px;font-size:16px}
+.plan li svg{width:20px;height:20px;flex:none;margin-top:3px;stroke:var(--green);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plan.pro li svg{stroke:var(--mint)}
+.plan a{display:block;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:600;background:var(--ink);color:#fff;transition:transform .2s}
+.plan.pro a{background:#fff;color:var(--green)}
+.plan a:hover{transform:translateY(-2px)}
+.fine{margin:28px auto 0;max-width:640px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 18px/1.4 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;flex:none;margin-top:7px;border-right:2px solid var(--green2);border-bottom:2px solid var(--green2);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:12px}
+.faq details p{margin:0 0 24px;color:var(--mute);max-width:40em}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* final */
+.final{text-align:center;padding:130px 0 120px;position:relative;overflow:hidden;background:radial-gradient(60% 70% at 50% 100%,rgba(63,184,148,.14),rgba(63,184,148,0) 70%)}
+.final .lead{margin:22px auto 0}
+.final .stores{justify-content:center}
+.final .appicon{width:96px;height:96px;margin:0 auto 34px;border-radius:24px;box-shadow:0 24px 50px -20px rgba(0,40,32,.5)}
+footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-size:14px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:22px;margin-left:auto}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .chip,.band .track{animation:none}
+  .step[aria-selected=true] .bar i{animation:none;width:100%}
+  .screen img{transition:opacity .2s}
+}
+
+/* nav extras */
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 13px var(--sans);color:var(--mute);cursor:pointer;min-height:36px}
+.lang:hover{color:var(--ink);border-color:#cdd6d3}
+@media(max-width:860px){.lang{margin-left:auto}.nav .cta{margin-left:0}}
+.demo-link{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;color:var(--green2);text-decoration:none}
+.demo-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:480px){.nav .wrap{gap:10px;padding:0 16px}.nav .cta{padding:10px 14px}}
+
+/* try it */
+.try{background:var(--alt);border-block:1px solid var(--line)}
+.try .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:44px}
+.try .head .lead{margin-top:16px}
+.reset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px var(--sans);cursor:pointer;color:var(--mute)}
+.reset:hover{color:var(--ink)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+.floor,.side{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px}
+.floor .top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.floor .top span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);background:var(--alt);padding:7px 12px;border-radius:999px}
+.floor .top i{width:8px;height:8px;border-radius:50%}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;position:relative;transition:transform .2s,box-shadow .25s,border-color .25s;text-align:center}
+.tb:hover{transform:translateY(-2px);box-shadow:0 18px 34px -24px rgba(0,40,32,.45)}
+.tb:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+.tb .ring{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;font:650 18px var(--sans);color:var(--c);transition:border-color .3s,color .3s,background .3s}
+.tb b{font-size:13px;color:var(--c);transition:color .3s}
+.tb small{font-size:12px;color:var(--mute);min-height:18px;font-variant-numeric:tabular-nums}
+.tb .badge{position:absolute;top:8px;right:8px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;color:#fff;background:#1f7a5c;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.tb .badge.al{background:#b5432f}
+.tb .badge.on{opacity:1;transform:none}
+.tb.pulse .ring{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,154,118,.45)}100%{box-shadow:0 0 0 16px rgba(46,154,118,0)}}
+.floor .hint{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.side h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.side h3 .kn{font-size:12px;font-weight:600;color:var(--mute);background:var(--alt);padding:4px 10px;border-radius:999px}
+.tickets{display:grid;gap:10px;margin-top:16px;min-height:120px}
+.empty{font-size:14px;color:var(--mute);padding:26px 10px;text-align:center;border:1.5px dashed var(--line);border-radius:18px}
+.ticket{border:1px solid var(--line);border-radius:18px;padding:14px 16px;animation:drop .4s cubic-bezier(.2,.7,.2,1)}
+.ticket.ready{border-color:#bfe6d6;background:#f1faf6}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+.ticket .t{display:flex;justify-content:space-between;font-weight:650}
+.ticket .t small{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
+.ticket ul{list-style:none;padding:0;margin:8px 0 10px;font-size:14px;color:var(--mute)}
+.ticket .al{display:inline-block;font-size:11.5px;font-weight:700;color:#b4412f;background:#fbe9e5;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.ticket button{width:100%;border:0;border-radius:12px;padding:10px;font:600 14px var(--sans);background:var(--green);color:#fff;cursor:pointer}
+.ticket.ready button{background:#fff;color:var(--green2);border:1px solid #bfe6d6;cursor:default}
+.log{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mute);display:grid;gap:6px;max-height:120px;overflow:hidden}
+.log div{animation:drop .35s ease}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+@media(max-width:560px){.tables{grid-template-columns:repeat(2,1fr)}.floor,.side{padding:18px;border-radius:22px}}
+
+/* compare */
+.cmp-wrap{margin-top:52px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:24px;border:1px solid var(--line)}
+.cmp{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:15px}
+.cmp th,.cmp td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 14px var(--sans);color:var(--mute);background:var(--alt)}
+.cmp thead th.us{color:#fff;background:var(--green)}
+.cmp td.us{background:#f1faf6;font-weight:600;color:var(--ink)}
+.cmp td{color:var(--mute)}
+.cmp td:first-child{color:var(--ink);font-weight:600;width:30%}
+.yes,.no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:8px;font-size:13px;font-weight:700;vertical-align:-5px}
+.yes{background:#dff3ea;color:#16835f}.no{background:#f3eeee;color:#a35a50}
+@media(max-width:760px){
+  .cmp-wrap{border:0;border-radius:0;overflow:visible}
+  .cmp{min-width:0;background:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block}.cmp thead{display:none}
+  .cmp tr{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:12px;background:#fff}
+  .cmp td{padding:11px 18px}.cmp td:first-child{width:auto;font-size:17px;padding-top:16px;border-bottom:0}
+  .cmp td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+  .cmp td.us::before{color:var(--green2)}
+}
+.cmp-note{margin:18px 0 0;font-size:14px;color:var(--mute)}
+
+/* waitlist */
+.android{padding:120px 0 0}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--alt);border:1px solid var(--line);border-radius:32px;padding:56px}
+.wl h2{font-size:clamp(30px,3.6vw,46px)}
+.wl form{display:flex;gap:10px;flex-wrap:wrap}
+.wl input[type=email]{flex:1 1 220px;min-height:54px;border:1px solid #d5dedb;border-radius:14px;padding:0 18px;font:16px var(--sans);background:#fff;color:var(--ink)}
+.wl input[type=email]:focus{outline:2px solid var(--green2);outline-offset:1px;border-color:transparent}
+.wl button{min-height:54px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 16px var(--sans);cursor:pointer;transition:background .2s}
+.wl button:hover{background:var(--green2)}
+.wl button[disabled]{opacity:.6;cursor:wait}
+.wl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl .msg{min-height:24px;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.wl .msg.ok{color:#16835f;font-weight:600}.wl .msg.err{color:#b4412f;font-weight:600}
+.wl .small{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:860px){.wl{grid-template-columns:1fr;padding:34px 24px;border-radius:26px}.android{padding-top:84px}}
+
+/* qr */
+.final .row{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:34px}
+.final .row .stores{margin-top:0}
+.qr{display:none;align-items:center;gap:14px;padding:12px 16px 12px 12px;background:#fff;border:1px solid var(--line);border-radius:18px;text-align:left}
+.qr img{width:84px;height:84px}
+.qr span{font-size:14px;color:var(--mute);max-width:130px;line-height:1.35}
+.qr b{display:block;color:var(--ink);font-size:15px}
+@media(hover:hover) and (min-width:900px){.qr{display:flex}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Seated, accueil">
+      <svg viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="36" fill="#00463c"/><path d="M106 50 C 98 38, 56 38, 56 62 C 56 84, 104 76, 104 100 C 104 124, 62 124, 52 110" fill="none" stroke="#f4efe6" stroke-width="16" stroke-linecap="round"/><circle cx="118" cy="118" r="9" fill="#7cc9b1"/></svg>
+      Seated
+    </a>
+    <ul>
+      <li><a href="#tour">Fonctions</a></li>
+      <li><a href="#try">Essayer</a></li>
+      <li><a href="#film">Vidéo</a></li>
+      <li><a href="#ipad">iPad</a></li>
+      <li><a href="#pricing">Tarifs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="lang" href="../" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="cta" data-appstore href="#">Télécharger</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Pour les équipes de restaurant</span>
+      <h1 class="rv d1">Toute votre salle, <em>en direct</em> sur chaque téléphone.</h1>
+      <p class="lead rv d2">Tables, tickets de cuisine, réservations et chiffres clés. Seated garde l’accueil, la salle et la cuisine sur la même longueur d’onde, du premier couvert à la dernière addition.</p>
+      <div class="stores rv d3">
+        <a class="store" data-appstore href="#" aria-label="Télécharger dans l’App Store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.24.88-1.28 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.87c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
+          <span><small>Télécharger dans l’</small><b>App Store</b></span>
+        </a>
+        <span class="store soon" aria-label="Google Play, bientôt sur Android">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l.1.1 9.7-9.7v-.2L3.7 2.2l-.1.1z" fill="#00a0ff"/><path d="M16.6 15.3l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2-.1-.1z" fill="#ffbc00"/><path d="M16.7 15.2L13.4 12l-9.8 9.7c.4.4 1 .4 1.7.1l11.4-6.6" fill="#ff3a44"/><path d="M16.7 8.8L5.3 2.3c-.7-.4-1.3-.3-1.7.1l9.8 9.6 3.3-3.2z" fill="#00f076"/></svg>
+          <span><small>Bientôt sur Android</small><b>Google Play</b></span>
+        </span>
+      </div>
+      <p class="trial rv d3">14 jours gratuits avec toutes les fonctions. Sans carte bancaire.</p>
+      <a class="demo-link rv d3" href="mailto:hello@solarawebdigital.com.au?subject=D%C3%A9mo%20Seated&body=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9mo%20de%20Seated%20de%2015%20minutes.%0A%0ANom%20du%20restaurant%20%3A%0AVille%20%3A%0AMeilleur%20jour%20et%20heure%20pour%20appeler%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0A" data-book>Envie qu’on vous montre ? Réservez une démo de 15 minutes <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="ipad rv"><div class="screen"><img class="on" src="../assets/ipad-5-stats.webp" alt="" width="1100" height="1467"></div></div>
+      <div class="phone rv d2"><div class="screen"><img class="on" src="../assets/iphone-1-floor.webp" alt="" width="720" height="1565"></div></div>
+      <div class="chip a"><i style="background:#6a4fb3"></i><div>Table 3 · Plats envoyés<small>3 couverts · 41 min</small></div></div>
+      <div class="chip b"><i style="background:#2e9a76"></i><div>Entrées prêtes<small>Table 5 · appeler le service</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>Plan de salle</span><span>Tickets de cuisine</span><span>Réservations et SMS</span><span>Allergènes</span><span>Statistiques en direct</span><span>Placement assisté</span><span>13 langues</span><span>Mode jour et nuit</span>
+    <span>Plan de salle</span><span>Tickets de cuisine</span><span>Réservations et SMS</span><span>Allergènes</span><span>Statistiques en direct</span><span>Placement assisté</span><span>13 langues</span><span>Mode jour et nuit</span>
+  </div>
+</div>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="tour-head">
+      <span class="eyebrow rv">Comment ça marche</span>
+      <h2 class="rv d1">Un service, <em>cinq</em> écrans.</h2>
+      <p class="lead rv d2" style="margin-top:20px">De l’entrée au passe, jusqu’à l’addition. Touchez une étape pour la voir dans l’app.</p>
+    </div>
+    <div class="tour" id="tourBox">
+      <div class="steps" role="tablist" aria-label="Fonctions de l’app">
+        <button class="step" role="tab" aria-selected="true" data-i="0"><span class="n">1</span><h3>Voir toute la salle</h3><p>Chaque table d’un coup d’œil : libre, réservée, occupée, addition ou à débarrasser. Zones, places et serveurs, avec le temps passé à table.</p><span class="bar"><i></i></span></button>
+        <button class="step" role="tab" aria-selected="false" data-i="1"><span class="n">2</span><h3>Prendre la commande à table</h3><p>Couverts, serveur, allergies et commande, service par service. Seated vous prévient si un plat ne convient pas à l’allergie d’un client.</p><span class="bar"><i></i></span></button>
+        <button class="step" role="tab" aria-selected="false" data-i="2"><span class="n">3</span><h3>L’envoyer directement en cuisine</h3><p>Les tickets arrivent sur l’écran de cuisine avec un minuteur, service par service. Une touche les marque prêts, et la salle le sait aussitôt.</p><span class="bar"><i></i></span></button>
+        <button class="step" role="tab" aria-selected="false" data-i="3"><span class="n">4</span><h3>Remplir le carnet</h3><p>Réservations par jour et par heure, avec couverts, téléphone, notes et allergies. Un SMS de rappel en une touche, et vous notez qui a confirmé.</p><span class="bar"><i></i></span></button>
+        <button class="step" role="tab" aria-selected="false" data-i="4"><span class="n">5</span><h3>Connaître vos chiffres</h3><p>Chiffre d’affaires par jour et par heure, dépense par couvert, temps à table et meilleurs plats. Fixez des objectifs visibles par toute l’équipe.</p><span class="bar"><i></i></span></button>
+      </div>
+      <div class="phone rv" aria-live="polite">
+        <div class="screen">
+          <img class="on" src="../assets/iphone-1-floor.webp" alt="Plan de salle Seated avec les tables par statut" width="720" height="1565">
+          <img src="../assets/iphone-2-table.webp" alt="Table 3 avec couverts, serveur, allergies et commande" width="720" height="1565" loading="lazy">
+          <img src="../assets/iphone-3-kitchen.webp" alt="Écran de cuisine avec tickets et minuteurs" width="720" height="1565" loading="lazy">
+          <img src="../assets/iphone-4-bookings.webp" alt="Réservations du jour avec boutons d’arrivée" width="720" height="1565" loading="lazy">
+          <img src="../assets/iphone-5-stats.webp" alt="Statistiques du mois avec chiffre d’affaires et couverts" width="720" height="1565" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">Essayer</span>
+        <h2 class="rv d1">Gérez une table. <em>Ici même.</em></h2>
+        <p class="lead rv d2">Touchez une table pour lui faire vivre un service : installer les clients, envoyer la commande, servir, apporter l’addition. C’est une démo, rien n’est enregistré.</p>
+      </div>
+      <button class="reset rv" id="reset" type="button">Recommencer</button>
+    </div>
+    <div class="demo rv">
+      <div class="floor">
+        <div class="top" id="counts"></div>
+        <div class="tables" id="tables"></div>
+        <p class="hint" id="hint">Touchez la table qui clignote pour installer un groupe.</p>
+      </div>
+      <div class="side">
+        <h3><span class="kt">Cuisine</span><span class="kn" id="kcount">0</span></h3>
+        <div class="tickets" id="tickets"><div class="empty" id="empty" hidden>Aucune commande pour l’instant.</div></div>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="ring" aria-hidden="true"></div><div class="ring two" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">En action</span>
+      <h2 class="rv d1">Un service complet en <em>une minute.</em></h2>
+      <p class="lead rv d2" style="margin-top:20px">Suivez une table de l’entrée à l’addition : installée, commandée, cuisinée, servie et réglée, avec toute l’équipe synchronisée. Vidéo en anglais.</p>
+      <ul class="rv d3">
+        <li>Chaque téléphone et iPad se met à jour en temps réel</li>
+        <li>Allergènes signalés de la table au passe</li>
+        <li>Invitez votre équipe avec un code, retirez un accès en une touche</li>
+      </ul>
+    </div>
+    <div class="player rv" id="player">
+      <div class="phone"><div class="screen">
+        <video id="video" src="../assets/seated-promo.mp4" poster="../assets/video-poster.webp" playsinline preload="none" width="1080" height="1920"></video>
+      </div></div>
+      <button class="play" id="play" aria-label="Lire la vidéo Seated"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><i class="spin"></i></span></button>
+      <p class="verr" id="verr" role="status" hidden>La vidéo ne peut pas être lue ici. <a href="../assets/seated-promo.mp4" target="_blank" rel="noopener">Ouvrir la vidéo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tablet" id="ipad">
+  <div class="wrap">
+    <span class="eyebrow rv">iPhone et iPad</span>
+    <h2 class="rv d1">Plus grand écran, <em>même</em> salle.</h2>
+    <p class="lead rv d2">Posez un iPad au passe ou à l’accueil. Il reste synchronisé avec tous les téléphones de la salle.</p>
+    <div class="seg rv" role="tablist" aria-label="Écrans iPad">
+      <button role="tab" aria-selected="true" data-i="0">Salle</button>
+      <button role="tab" aria-selected="false" data-i="1">Table</button>
+      <button role="tab" aria-selected="false" data-i="2">Cuisine</button>
+      <button role="tab" aria-selected="false" data-i="3">Réservations</button>
+      <button role="tab" aria-selected="false" data-i="4">Statistiques</button>
+    </div>
+    <div class="ipad rv" id="ipadBox">
+      <div class="screen">
+        <img class="on" src="../assets/ipad-1-floor.webp" alt="Plan de salle sur iPad" width="1100" height="1467" loading="lazy">
+        <img src="../assets/ipad-2-table.webp" alt="Détail d’une table sur iPad" width="1100" height="1467" loading="lazy">
+        <img src="../assets/ipad-3-kitchen.webp" alt="Tickets de cuisine sur iPad" width="1100" height="1467" loading="lazy">
+        <img src="../assets/ipad-4-bookings.webp" alt="Réservations sur iPad" width="1100" height="1467" loading="lazy">
+        <img src="../assets/ipad-5-stats.webp" alt="Statistiques sur iPad" width="1100" height="1467" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">Pensé pour le service</span>
+    <h2 class="rv d1">Les détails qui <em>comptent</em> à 20&nbsp;h.</h2>
+    <div class="grid">
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Les allergènes, partout</h3><p>Les 14 allergènes majeurs sur chaque plat, signalés à table et sur le ticket de cuisine.</p></div>
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></div><h3>Toute l’équipe, synchronisée</h3><p>Invitez l’équipe avec un code. Tout le monde voit la même salle, à la seconde près.</p></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div><h3>SMS de rappel en une touche</h3><p>Seated rédige le message, votre téléphone l’envoie. Notez chaque réponse et la table suit.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5z"/></svg></div><h3>Placement assisté</h3><p>Quatre personnes sans réservation ? Seated propose la meilleure table libre et répartit les couverts équitablement entre serveurs.</p></div>
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h3>13 langues</h3><p>Français, anglais, espagnol, italien, allemand, portugais, néerlandais, turc, chinois, japonais, coréen, vietnamien et hindi.</p></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg></div><h3>Mode jour et nuit</h3><p>Agréable à lire dans une salle lumineuse comme en fin de soirée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">Pourquoi Seated</span>
+    <h2 class="rv d1">Le papier, la caisse ou <em>Seated ?</em></h2>
+    <div class="cmp-wrap rv">
+      <table class="cmp">
+        <thead><tr><th></th><th>Papier et tableau blanc</th><th>Caisse classique seule</th><th class="us">Seated</th></tr></thead>
+        <tbody>
+          <tr><td>Salle en direct sur chaque téléphone</td><td><span class="no">✕</span>Seulement à l’accueil</td><td>Sur le terminal</td><td class="us"><span class="yes">✓</span>Chaque téléphone et iPad</td></tr>
+          <tr><td>Commandes en cuisine</td><td>Apportées sur papier</td><td><span class="yes">✓</span>En général</td><td class="us"><span class="yes">✓</span>Aussitôt, service par service</td></tr>
+          <tr><td>Alerte allergie sur la commande</td><td><span class="no">✕</span>Facile à rater</td><td>Selon le système</td><td class="us"><span class="yes">✓</span>Signalée à table et au passe</td></tr>
+          <tr><td>Rappels de réservation</td><td>Appels téléphoniques</td><td>Selon le système</td><td class="us"><span class="yes">✓</span>SMS prêt en une touche</td></tr>
+          <tr><td>Installation</td><td>Aucune</td><td>Matériel et installation</td><td class="us">Quelques minutes, sur vos téléphones</td></tr>
+          <tr><td>Coût</td><td>Gratuit, jusqu’à l’oubli de trop</td><td>Matériel et abonnement</td><td class="us">Dès 49 A$ par mois</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note rv">Seated gère la salle, la cuisine et les réservations. Il n’encaisse pas les cartes : gardez votre terminal de paiement.</p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing" style="background:var(--alt);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="eyebrow rv">Tarifs</span>
+    <h2 class="rv d1">Des formules simples. <em>14 jours</em> gratuits.</h2>
+    <p class="lead rv d2" style="margin:20px auto 0">Chaque nouveau restaurant profite de toutes les fonctions pendant 14 jours. Rien n’est débité à la fin de l’essai : vous choisissez une formule pour continuer.</p>
+    <div class="toggle rv" role="group" aria-label="Période de facturation">
+      <button aria-pressed="true" data-p="m">Mensuel</button>
+      <button aria-pressed="false" data-p="y">Annuel<em>2 mois offerts</em></button>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Essential</h3>
+        <div class="price"><b data-m="49 A$" data-y="490 A$">49 A$</b><span data-m="/ mois" data-y="/ an">/ mois</span></div>
+        <div class="note" data-m="Facturé chaque mois" data-y="Soit 40,83 A$ par mois">Facturé chaque mois</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 restaurant, jusqu’à 5 téléphones</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plan de salle, réservations et cuisine</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rappels SMS et allergènes</li>
+        </ul>
+        <a data-appstore href="#">Commencer l’essai gratuit</a>
+      </div>
+      <div class="plan pro rv d1">
+        <span class="tag">Le plus choisi</span>
+        <h3>Pro</h3>
+        <div class="price"><b data-m="99 A$" data-y="990 A$">99 A$</b><span data-m="/ mois" data-y="/ an">/ mois</span></div>
+        <div class="note" data-m="Facturé chaque mois" data-y="Soit 82,50 A$ par mois">Facturé chaque mois</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tout Essential</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Téléphones illimités pour l’équipe</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Statistiques, objectifs et placement assisté</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assistance prioritaire</li>
+        </ul>
+        <a data-appstore href="#">Commencer l’essai gratuit</a>
+      </div>
+    </div>
+    <p class="fine">Prix en dollars australiens, taxe australienne (GST) incluse. Dans les autres pays, l’App Store affiche le prix dans votre devise. Les abonnements s’achètent dans l’app et se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période. Vous les gérez dans les réglages de votre compte App Store.</p>
+  </div>
+</section>
+
+<section class="android" id="android">
+  <div class="wrap">
+    <div class="wl rv">
+      <div>
+        <span class="eyebrow">Android</span>
+        <h2>Seated arrive sur <em>Android.</em></h2>
+        <p class="lead" style="margin-top:16px">Laissez votre email et nous vous préviendrons le jour de sa sortie sur Google Play. Un seul email, pas de spam.</p>
+      </div>
+      <div>
+        <form id="wl" novalidate>
+          <label class="hp" aria-hidden="true">Leave empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" required autocomplete="email" placeholder="vous@restaurant.com" aria-label="Votre email">
+          <button type="submit">Me prévenir</button>
+        </form>
+        <p class="msg" id="wlmsg" role="status"></p>
+        <p class="small">Votre email ne sert qu’à la sortie Android. <a href="../privacy.html#website">Politique de confidentialité</a> (en anglais).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">FAQ</span>
+      <h2 class="rv d1">Bonnes <em>questions.</em></h2>
+      <p class="lead rv d2" style="margin-top:20px">Autre chose ? Écrivez à <a href="mailto:hello@solarawebdigital.com.au">hello@solarawebdigital.com.au</a>.</p>
+    </div>
+    <div class="rv">
+      <details open><summary>Faut-il du matériel spécial ?</summary><p>Non. Seated fonctionne sur les iPhone et iPad que vous avez déjà. Chaque membre de l’équipe installe l’app et rejoint votre restaurant avec un code.</p></details>
+      <details><summary>Seated remplace-t-il ma caisse ?</summary><p>Non. Seated gère la salle, les tickets de cuisine et les réservations, et tient vos statistiques de vente. Il n’encaisse pas les cartes : gardez votre terminal de paiement et votre caisse.</p></details>
+      <details><summary>Comment fonctionne l’essai gratuit ?</summary><p>Créez votre restaurant et profitez de toutes les fonctions pendant 14 jours, sans moyen de paiement. À la fin, rien n’est débité : choisissez Essential ou Pro pour continuer.</p></details>
+      <details><summary>Est-ce Seated qui envoie les SMS ?</summary><p>Seated rédige le rappel et ouvre l’app Messages de votre téléphone. Vous l’envoyez depuis votre numéro, et les clients vous répondent directement.</p></details>
+      <details><summary>Puis-je résilier à tout moment ?</summary><p>Oui. L’abonnement se gère dans les réglages de votre compte App Store. Résiliez au moins 24 heures avant la fin de la période en cours.</p></details>
+      <details><summary>Seated existe-t-il sur Android ?</summary><p>Seated est conçu pour iPhone et iPad. La version Android arrive sur Google Play.</p></details>
+      <details><summary>Que deviennent mes données ?</summary><p>Les données de votre restaurant servent uniquement au fonctionnement de l’app et ne sont jamais vendues. Vous pouvez supprimer votre compte dans l’app à tout moment. Lire la <a href="../privacy.html">politique de confidentialité</a> (en anglais).</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="appicon rv" src="../assets/icon.png" alt="" width="96" height="96">
+    <h2 class="rv d1">Prêt pour le service de <em>ce soir ?</em></h2>
+    <p class="lead rv d2">Créez votre salle en quelques minutes et essayez toutes les fonctions pendant 14 jours.</p>
+    <div class="row rv d3">
+    <div class="stores">
+      <a class="store" data-appstore href="#" aria-label="Télécharger dans l’App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.24.88-1.28 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.87c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
+        <span><small>Télécharger dans l’</small><b>App Store</b></span>
+      </a>
+      <span class="store soon" aria-label="Google Play, bientôt sur Android">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l.1.1 9.7-9.7v-.2L3.7 2.2l-.1.1z" fill="#00a0ff"/><path d="M16.6 15.3l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2-.1-.1z" fill="#ffbc00"/><path d="M16.7 15.2L13.4 12l-9.8 9.7c.4.4 1 .4 1.7.1l11.4-6.6" fill="#ff3a44"/><path d="M16.7 8.8L5.3 2.3c-.7-.4-1.3-.3-1.7.1l9.8 9.6 3.3-3.2z" fill="#00f076"/></svg>
+        <span><small>Bientôt sur Android</small><b>Google Play</b></span>
+      </span>
+    </div>
+    <div class="qr"><img src="../assets/qr-appstore.svg" alt="QR code pour télécharger Seated dans l’App Store" width="84" height="84"><span><b>Scannez pour télécharger</b>avec l’appareil photo de l’iPhone</span></div>
+    </div>
+    <a class="demo-link" style="margin-top:26px" href="mailto:hello@solarawebdigital.com.au?subject=D%C3%A9mo%20Seated&body=Bonjour%2C%20je%20voudrais%20une%20d%C3%A9mo%20de%20Seated%20de%2015%20minutes.%0A%0ANom%20du%20restaurant%20%3A%0AVille%20%3A%0AMeilleur%20jour%20et%20heure%20pour%20appeler%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0A" data-book>Ou réservez une démo de 15 minutes <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Solara · Seated</span>
+    <nav aria-label="Pied de page">
+      <a href="../support.html">Assistance</a>
+      <a href="../privacy.html">Confidentialité</a>
+      <a href="../terms.html">Conditions</a>
+      <a href="mailto:hello@solarawebdigital.com.au">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const FR = document.documentElement.lang === 'fr';
+  const t = (en, fr) => FR ? fr : en;
+  const APP_STORE = 'https://apps.apple.com/app/id6850031132';
+  // Public address and publishable key: visitors can only join the waitlist and add to anonymous counters.
+  const API = 'https://eujhdebwqxrncyqaxnbk.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_bK71IDwQP0S4p9ujojJuBA_Yg12s0Nd';
+  const rpc = (fn, body) => fetch(API + fn, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+  // visit counters: no cookie, no identifier, only totals per day
+  const LIVE = /(^|\.)seatedapp\.com\.au$|^333wqz\.github\.io$/.test(location.hostname) && !navigator.webdriver;
+  const q = new URLSearchParams(location.search);
+  let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (e) {}
+  const source = q.get('utm_source') || (ref === location.hostname ? 'internal' : ref) || 'direct';
+  const track = ev => { if (LIVE) rpc('track_site', { p_event: ev, p_source: source, p_campaign: q.get('utm_campaign') || '', p_lang: FR ? 'fr' : 'en', p_mobile: innerWidth < 760 }).catch(() => {}); };
+  if (source !== 'internal') track('view');
+
+  document.querySelectorAll('[data-appstore]').forEach(a => { a.href = APP_STORE; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('appstore')); });
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', () => track('demo')));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav shadow
+  const nav = $('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const show = (imgs, i) => imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+
+  // feature tour: auto-advance, pause on hover, click to pick
+  const tour = $('tourBox');
+  const steps = [...tour.querySelectorAll('.step')];
+  const timgs = [...tour.querySelectorAll('.screen img')];
+  const DUR = 6000; let cur = 0, timer = null, visible = false, hovering = false;
+  tour.style.setProperty('--dur', DUR + 'ms');
+  const schedule = () => { clearTimeout(timer); if (!reduce && visible && !hovering) timer = setTimeout(() => pick((cur + 1) % steps.length), DUR); };
+  const pick = (i, user) => {
+    cur = i;
+    steps.forEach((s, k) => { s.setAttribute('aria-selected', k === i); const bar = s.querySelector('.bar i'); bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = ''; });
+    show(timgs, i);
+    if (user) { hovering = true; tour.classList.add('paused'); }
+    schedule();
+  };
+  steps.forEach((s, i) => {
+    s.addEventListener('click', () => pick(i, true));
+    s.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = (i + (e.key === 'ArrowDown' ? 1 : -1) + steps.length) % steps.length; steps[n].focus(); pick(n, true); } });
+  });
+  tour.addEventListener('mouseenter', () => { hovering = true; tour.classList.add('paused'); clearTimeout(timer); });
+  tour.addEventListener('mouseleave', () => { hovering = false; tour.classList.remove('paused'); pick(cur); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; tour.classList.toggle('paused', !visible || hovering); schedule(); }, { threshold: .3 }).observe(tour);
+
+  // iPad switcher
+  const segs = [...document.querySelectorAll('.seg button')];
+  const iimgs = [...document.querySelectorAll('#ipadBox img')];
+  segs.forEach((b, i) => b.addEventListener('click', () => { segs.forEach((x, k) => x.setAttribute('aria-selected', k === i)); show(iimgs, i); }));
+
+  // video: spinner while it loads, a direct link if the browser refuses to play it
+  const player = $('player'), video = $('video'), play = $('play'), verr = $('verr');
+  let started = false;
+  const vfail = e => { if (e && e.name === 'AbortError') return; player.classList.remove('loading', 'playing'); video.controls = false; verr.hidden = false; };
+  play.addEventListener('click', () => {
+    if (player.classList.contains('loading')) return;
+    verr.hidden = true; player.classList.add('loading');
+    if (video.error) video.load();
+    const p = video.play(); if (p) p.catch(vfail);
+    if (!started) { started = true; track('video'); }
+  });
+  video.addEventListener('playing', () => { player.classList.remove('loading'); player.classList.add('playing'); video.controls = true; });
+  video.addEventListener('error', vfail);
+  video.addEventListener('ended', () => { player.classList.remove('playing', 'loading'); video.controls = false; video.load(); });
+
+  // pricing toggle
+  const tg = [...document.querySelectorAll('.toggle button')];
+  tg.forEach(b => b.addEventListener('click', () => {
+    const p = b.dataset.p; tg.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.plans [data-m]').forEach(el => el.textContent = el.dataset[p]);
+  }));
+
+  // comparison: on a phone each cell carries its column name
+  const heads = [...document.querySelectorAll('.cmp thead th')].map(x => x.textContent);
+  document.querySelectorAll('.cmp tbody tr').forEach(r => [...r.children].forEach((c, i) => { if (i) c.dataset.l = heads[i]; }));
+
+  // interactive floor: one second here is one minute of service
+  const ST = {
+    free: ['#1f7a5c', t('Free', 'Libre')], booked: ['#3a63b0', t('Booked', 'Réservée')], seated: ['#6a4fb3', t('Seated', 'Occupée')],
+    cooking: ['#6a4fb3', t('In the kitchen', 'En cuisine')], ready: ['#6a4fb3', t('Ready', 'Prêt')], served: ['#6a4fb3', t('Served', 'Servie')],
+    bill: ['#8a5f00', t('Bill', 'Addition')], clean: ['#5f6864', t('To clean', 'À débarrasser')]
+  };
+  const MENU = [[t('Garlic prawns', 'Crevettes à l’ail'), 24], [t('Barramundi, lemon butter', 'Barramundi, beurre citronné'), 38], [t('Scotch fillet 300g', 'Entrecôte 300 g'), 46], [t('Mushroom risotto', 'Risotto aux champignons'), 29], [t('Burrata, tomato', 'Burrata, tomate'), 22]];
+  const START = [
+    { n: 1, seats: 2, s: 'free' }, { n: 2, seats: 4, s: 'served', g: 2, min: 38, sum: 96 }, { n: 3, seats: 4, s: 'free' }, { n: 4, seats: 6, s: 'booked', who: 'Patel', at: '19:30' },
+    { n: 5, seats: 4, s: 'cooking', g: 3, min: 12, al: t('Tree nuts', 'Fruits à coque'), items: [[2, 1], [1, 2]] }, { n: 6, seats: 4, s: 'bill', g: 4, min: 64, sum: 187 }, { n: 7, seats: 8, s: 'free' }, { n: 8, seats: 2, s: 'clean' }
+  ];
+  const box = $('tables'), tickets = $('tickets'), log = $('log'), hint = $('hint');
+  const guests = g => g + (g > 1 ? t(' guests', ' couverts') : t(' guest', ' couvert'));
+  const money = v => FR ? v.toLocaleString('fr-FR') + ' $' : '$' + v.toLocaleString('en-AU');
+  let T = [], tonight = 0, touched = false;
+  const say = x => { const d = document.createElement('div'); d.textContent = x; log.prepend(d); while (log.children.length > 4) log.lastChild.remove(); };
+  const total = i => i.reduce((a, [q, k]) => a + q * MENU[k][1], 0);
+
+  const ticket = x => {
+    x.wait = 0; x.sum = total(x.items);
+    const d = document.createElement('div'); d.className = 'ticket';
+    const top = document.createElement('div'); top.className = 't'; top.innerHTML = '<span></span><small></small>'; top.firstChild.textContent = 'Table ' + x.n; d.append(top);
+    if (x.al) { const a = document.createElement('span'); a.className = 'al'; a.textContent = t('Allergy: ', 'Allergie : ') + x.al; d.append(a); }
+    const ul = document.createElement('ul'); x.items.forEach(([q, k]) => { const li = document.createElement('li'); li.textContent = q + '× ' + MENU[k][0]; ul.append(li); }); d.append(ul);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t('Ready, call service', 'Prêt, appeler le service'); b.addEventListener('click', () => { act(); ready(x); }); d.append(b);
+    x.el = d; tickets.append(d);
+  };
+  const ready = x => {
+    if (x.s !== 'cooking') return;
+    x.s = 'ready'; x.el.classList.add('ready'); const b = x.el.querySelector('button'); b.textContent = t('Waiting for the server', 'En attente du serveur'); b.disabled = true;
+    say('Table ' + x.n + t(' · ready, call service', ' · prêt, appeler le service'));
+    hint.textContent = t('Table ' + x.n + ' is ready. Tap it to serve.', 'La table ' + x.n + ' est prête. Touchez-la pour servir.'); draw();
+  };
+  const act = () => { if (!touched) { touched = true; track('try'); } };
+  const NEXT = {
+    free: x => { x.s = 'seated'; x.g = x.seats > 2 ? x.seats - x.n % 2 : x.seats; x.min = 0; hint.textContent = t('Seated. Tap again to send the order to the kitchen.', 'Installés. Touchez encore pour envoyer la commande en cuisine.'); return guests(x.g) + t(' seated', ' installés'); },
+    booked: x => { x.s = 'seated'; x.g = 5; x.min = 0; hint.textContent = t('Booking arrived. Tap again to send the order.', 'La réservation est arrivée. Touchez encore pour envoyer la commande.'); return x.who + t(' arrived', ' est arrivé'); },
+    seated: x => { x.s = 'cooking'; const a = x.n % MENU.length, b = (x.n + 2) % MENU.length, h = Math.ceil(x.g / 2); x.items = x.g > 1 ? [[h, a], [x.g - h, b]] : [[1, a]]; ticket(x); hint.textContent = t('The kitchen has it. Tap “Ready” on the ticket, or wait a moment.', 'La cuisine l’a reçue. Touchez « Prêt » sur le ticket, ou patientez un instant.'); return t('order sent to the kitchen', 'commande envoyée en cuisine'); },
+    ready: x => { x.s = 'served'; x.el.remove(); x.el = null; hint.textContent = t('Served. Tap again when they ask for the bill.', 'Servis. Touchez encore quand ils demandent l’addition.'); return t('served', 'servie'); },
+    served: x => { x.s = 'bill'; hint.textContent = t('Tap again once the bill is closed.', 'Touchez encore une fois l’addition réglée.'); return t('bill, ', 'addition, ') + money(x.sum); },
+    bill: x => { x.s = 'clean'; tonight += x.sum; hint.textContent = t('Bill closed and added to tonight’s revenue. Tap to clear the table.', 'Addition clôturée et ajoutée au chiffre du soir. Touchez pour débarrasser.'); return t('bill closed, ', 'addition clôturée, ') + money(x.sum); },
+    clean: x => { x.s = 'free'; x.g = 0; x.al = null; hint.textContent = t('Clean and ready for the next guests.', 'Propre et prête pour les suivants.'); return t('ready for the next guests', 'prête pour les suivants'); }
+  };
+  const tap = x => {
+    act();
+    if (x.s === 'cooking') { hint.textContent = t('Still cooking. Tap “Ready” on the kitchen ticket.', 'Encore en cuisson. Touchez « Prêt » sur le ticket de cuisine.'); return; }
+    say('Table ' + x.n + ' · ' + NEXT[x.s](x)); draw();
+  };
+  const draw = () => {
+    T.forEach(x => {
+      const [c, label] = ST[x.s], b = x.btn; b.style.setProperty('--c', c);
+      const on = ['seated', 'cooking', 'ready', 'served', 'bill'].includes(x.s);
+      const sub = on ? guests(x.g) + ' · ' + x.min + ' min' : x.s === 'booked' ? x.who + ' · ' + x.at : x.seats + t(' seats', ' places');
+      b.children[1].textContent = label; b.children[2].textContent = sub;
+      b.lastChild.textContent = x.s === 'ready' ? t('Serve', 'Servir') : t('Allergy', 'Allergie');
+      b.lastChild.className = 'badge' + (x.s === 'ready' ? ' on' : x.al && on ? ' on al' : '');
+      b.classList.toggle('pulse', !touched && x.n === 1);
+      b.setAttribute('aria-label', 'Table ' + x.n + ', ' + label + ', ' + sub);
+      if (x.el) x.el.querySelector('small').textContent = x.wait + ' min';
+    });
+    const n = f => T.filter(f).length;
+    $('counts').innerHTML = '';
+    [['#1f7a5c', n(x => x.s === 'free') + t(' free', FR && n(x => x.s === 'free') > 1 ? ' libres' : ' libre')], ['#6a4fb3', n(x => ['seated', 'cooking', 'ready', 'served', 'bill'].includes(x.s)) + t(' in use', ' en service')], ['#0e7c66', t('Tonight ', 'Ce soir ') + money(tonight)]].forEach(([c, s]) => { const e = document.createElement('span'), i = document.createElement('i'); i.style.background = c; e.append(i, s); $('counts').append(e); });
+    const k = n(x => x.el); $('kcount').textContent = k; $('empty').hidden = k > 0;
+  };
+  const reset = () => {
+    T.forEach(x => x.el && x.el.remove()); box.innerHTML = ''; log.innerHTML = ''; tonight = 1240; touched = false;
+    T = START.map(x => ({ ...x }));
+    T.forEach(x => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tb'; b.innerHTML = '<span class="ring">' + x.n + '</span><b></b><small></small><span class="badge"></span>';
+      b.addEventListener('click', () => tap(x)); x.btn = b; box.append(b); if (x.s === 'cooking') ticket(x);
+    });
+    hint.textContent = t('Tap the pulsing table to seat a group. One second here is one minute of service.', 'Touchez la table qui clignote pour installer un groupe. Ici, une seconde vaut une minute de service.');
+    draw();
+  };
+  $('reset').addEventListener('click', reset); reset();
+  let seen = false; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('try'));
+  setInterval(() => {
+    if (!seen || document.hidden || !touched) return;
+    T.forEach(x => { if (['seated', 'cooking', 'ready', 'served', 'bill'].includes(x.s)) x.min++; if (x.el) { x.wait++; if (x.s === 'cooking' && x.wait >= 14) ready(x); } }); draw();
+  }, 1000);
+
+  // Android waitlist
+  const wl = $('wl'), msg = $('wlmsg'), note = (c, s) => { msg.className = 'msg ' + c; msg.textContent = s; };
+  wl.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = wl.email.value.trim(), b = wl.querySelector('button');
+    if (wl.company.value) return note('ok', t('Thank you!', 'Merci !'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note('err', t('Please check your email address.', 'Vérifiez votre adresse email.')); return wl.email.focus(); }
+    b.disabled = true; note('', t('Sending…', 'Envoi…'));
+    try {
+      const r = await rpc('join_waitlist', { p_email: email, p_lang: FR ? 'fr' : 'en' });
+      if (!r.ok) throw new Error(r.status);
+      note('ok', t('Done! We will email you when Seated lands on Android.', 'C’est noté ! Nous vous écrirons à la sortie de Seated sur Android.')); wl.reset(); track('waitlist');
+    } catch (err) { note('err', t('That did not work. Please try again, or write to hello@solarawebdigital.com.au.', 'Cela n’a pas fonctionné. Réessayez, ou écrivez à hello@solarawebdigital.com.au.')); }
+    b.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
